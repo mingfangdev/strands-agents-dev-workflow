@@ -1,0 +1,38 @@
+{
+  "servers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${input:github_mcp_pat}",
+        "Content-Type": "application/json"
+      },
+      "timeout": 30,
+      "retry_attempts": 3,
+      "retry_delay": 1,
+      "oauth_enabled": true
+    }
+  },
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "github_mcp_pat",
+      "description": "GitHub Personal Access Token (leave empty for OAuth)",
+      "password": true,
+      "optional": true
+    }
+  ],
+  "toolsets": {
+    "enabled": ["repos", "issues", "files"],
+    "read_only": false,
+    "max_results": 100
+  },
+  "security": {
+    "validate_ssl": true,
+    "allowed_domains": ["api.github.com", "github.com", "api.githubcopilot.com", "localhost"],
+    "rate_limit": {
+      "requests_per_minute": 60,
+      "burst_limit": 10
+    }
+  }
+}

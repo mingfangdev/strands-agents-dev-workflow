@@ -1,0 +1,259 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "code_assistant"
+version = "0.1.0"
+description = "AI agent built with Strands Agents SDK for file operations and GitHub integration"
+readme = "README.md"
+authors = [
+    { name = "Your Name", email = "your.email@example.com" }
+]
+maintainers = [
+    { name = "Your Name", email = "your.email@example.com" }
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+keywords = ["ai", "agent", "github", "automation", "mcp"]
+requires-python = ">=3.12"
+dependencies = [
+    "strands-agents>=0.0.1",
+    "strands-agents-tools>=0.0.1",
+    "mcp>=1.9.0",
+    "python-dotenv>=1.0.1",
+    "boto3>=1.35.0",
+    "requests>=2.32.0",
+    "pydantic>=2.0.0",
+    "click>=8.1.0",
+    "rich>=13.0.0",
+    "httpx>=0.25.0",
+    "aiohttp>=3.12.15",
+    "keyring>=25.0.0",
+    "cryptography>=42.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.8.0",
+    "pyright>=1.1.378",
+    "pytest>=8.0.0",
+    "pytest-cov>=6.0.0",
+    "pytest-mock>=3.14.0",
+    "pytest-asyncio>=0.24.0",
+    "pre-commit>=4.0.0",
+    "types-requests>=2.32.0",
+    "mypy>=1.17.1",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/yourusername/code-assistant"
+"Repository" = "https://github.com/yourusername/code-assistant"
+"Documentation" = "https://github.com/yourusername/code-assistant#readme"
+"Bug Tracker" = "https://github.com/yourusername/code-assistant/issues"
+
+[project.scripts]
+code-assistant = "scripts.run_agent:main"
+
+[dependency-groups]
+test = ["pytest>=8.0.0", "pytest-cov>=6.0.0", "pytest-mock>=3.14.0", "pytest-asyncio>=0.24.0"]
+type = ["pyright>=1.1.378", "types-requests>=2.32.0", "mypy>=1.17.1"]
+lint = ["ruff>=0.8.0"]
+
+# Use project.optional-dependencies.dev instead of duplicating here
+[tool.uv]
+
+[tool.uv.sources]
+# Optional: Pin development tools to specific versions or sources
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/README.md",
+]
+
+# Ruff configuration
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+indent-width = 4
+respect-gitignore = true
+
+# Directories to exclude from linting
+exclude = [
+    ".bzr",
+    ".direnv", 
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "venv",
+    "examples/",
+]
+
+[tool.ruff.lint]
+# Enable Pyflakes (`F`) and a subset of the pycodestyle (`E`)  codes by default.
+select = [
+    "E4",   # Import errors
+    "E7",   # Statement errors  
+    "E9",   # Runtime errors
+    "F",    # Pyflakes
+    "W",    # pycodestyle warnings
+    "B",    # flake8-bugbear
+    "I",    # isort
+    "N",    # pep8-naming
+    "UP",   # pyupgrade
+    "S",    # bandit security
+    "C4",   # flake8-comprehensions
+    "SIM",  # flake8-simplify
+    "TCH",  # flake8-type-checking
+]
+
+# Allow fix for all enabled rules (when `--fix`) is provided.
+fixable = ["ALL"]
+unfixable = []
+
+# Allow unused variables when underscore-prefixed.
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+# Ignore specific rules that may be too strict for this project
+ignore = [
+    "S101",   # Use of assert
+    "S311",   # Standard pseudo-random generators not suitable for cryptographic purposes
+    "B008",   # Do not perform function calls in argument defaults
+    "E402",   # Module level import not at top of file (needed for environment setup)
+    "S110",   # try-except-pass (acceptable for fallback behavior)
+    "TC003",  # Type checking imports (can be addressed later)
+    "B904",   # raise ... from err (can be addressed later for better error chains)
+    "SIM118", # Use key in dict instead of key in dict.keys() (minor style)
+    "S603",   # subprocess call (acceptable for CLI tools like gh)
+    "S607",   # Starting process with partial executable path (acceptable for gh CLI)
+    "UP007",  # Use X | Y for type annotations (can upgrade later)
+    "SIM117", # Multiple with statements (style preference)
+    "F841",   # Local variable assigned but never used (can clean up later)
+    "S105",   # Possible hardcoded password (false positives for OAuth config)
+    "S113",   # Missing timeout on requests (can add timeouts later)
+    "N802",   # Function name should be lowercase (HTTP handlers need do_GET, do_POST)
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests can use assert statements and have relaxed security
+"tests/*" = ["S101", "S105", "S106", "S107", "S108", "S311", "F841", "F821"]
+# Scripts can have more relaxed rules
+"scripts/*" = ["S101", "S311"]
+"scripts/testing/*" = ["ALL"]
+# Allow print statements in examples
+"examples/*" = ["T201"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+force-single-line = true
+
+[tool.ruff.format]
+# Use double quotes for strings.
+quote-style = "double"
+# Indent with spaces, rather than tabs.
+indent-style = "space"
+# Respect magic trailing commas.
+skip-magic-trailing-comma = false
+# Automatically detect the appropriate line ending.
+line-ending = "auto"
+
+## MyPy config for pre-commit hooks
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = false
+warn_unused_configs = true
+check_untyped_defs = false
+ignore_missing_imports = true
+
+# Ignore missing imports for third-party packages without stubs
+[[tool.mypy.overrides]]
+module = [
+    "mcp.*",
+    "strands.*",
+    "strands_tools.*",
+    "botocore.*",
+    "strands_tools",
+    "botocore.exceptions",
+]
+ignore_missing_imports = true
+
+# PyTest configuration
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config", 
+    "--verbose",
+    "--tb=short",
+    "--cov=src",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--cov-report=xml",
+    "--cov-fail-under=80",
+]
+markers = [
+    "integration: marks tests as integration tests (deselect with '-m \"not integration\"')",
+    "unit: marks tests as unit tests",
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+
+# Coverage configuration
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+    "*/site-packages/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__", 
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.xml]
+output = "coverage.xml"

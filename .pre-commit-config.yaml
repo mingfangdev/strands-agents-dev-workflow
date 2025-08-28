@@ -1,0 +1,119 @@
+# Pre-commit configuration for code-assistant
+# See https://pre-commit.com for more information
+# Run `pre-commit install` to set up git hooks
+
+repos:
+  # Ruff linter and formatter
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.5  # Use the ref you want to point at
+    hooks:
+      # Run the linter with automatic fixes
+      - id: ruff
+        name: ruff-lint
+        args: [--fix]
+        types_or: [python, pyi, jupyter]
+      # Run the formatter
+      - id: ruff-format
+        name: ruff-format  
+        types_or: [python, pyi, jupyter]
+
+  # MyPy type checking
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.13.0
+    hooks:
+      - id: mypy
+        name: mypy-type-check
+        additional_dependencies: 
+          - types-requests
+          - pydantic
+          - python-dotenv
+          - keyring
+          - cryptography
+          - aiohttp
+        args: [--config-file=pyproject.toml]
+        exclude: ^(tests/|examples/|scripts/setup_env\.sh|scripts/testing/.*)
+
+  # Built-in pre-commit hooks for general hygiene
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      # Check for files that would conflict in case-insensitive filesystems
+      - id: check-case-conflict
+      # Check for merge conflict markers
+      - id: check-merge-conflict
+      # Check YAML syntax
+      - id: check-yaml
+        args: [--unsafe]  # Allow custom YAML tags
+      # Check TOML syntax
+      - id: check-toml
+      # Check JSON syntax  
+      - id: check-json
+      # Check for added large files
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      # Check that executables have shebangs
+      - id: check-executables-have-shebangs
+      # Check for private keys
+      - id: detect-private-key
+      # Remove trailing whitespace
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      # Ensure files end with newline
+      - id: end-of-file-fixer
+      # Mixed line endings
+      - id: mixed-line-ending
+        args: [--fix=lf]
+
+  # Security scanning with bandit (temporarily disabled - using ruff security rules)
+  # - repo: https://github.com/PyCQA/bandit
+  #   rev: '1.7.10'
+  #   hooks:
+  #     - id: bandit
+  #       name: bandit-security-check
+  #       args: ['-c', 'pyproject.toml']
+  #       additional_dependencies: ["bandit[toml]"]
+  #       exclude: ^tests/
+
+  # Check requirements files for security vulnerabilities
+  - repo: https://github.com/Lucas-C/pre-commit-hooks-safety
+    rev: v1.3.2
+    hooks:
+      - id: python-safety-dependencies-check
+        files: pyproject.toml
+
+  # Documentation checks
+  - repo: https://github.com/pycqa/doc8
+    rev: v1.1.2
+    hooks:
+      - id: doc8
+        name: doc8-lint
+        args: [--max-line-length=88]
+        files: \.rst$
+
+# Global settings
+default_language_version:
+  python: python3.12
+
+# Fail fast - stop on first failure
+fail_fast: false
+
+# Configure which files to include/exclude
+files: ^(src/|tests/|scripts/).*\.py$
+exclude: |
+  (?x)^(
+    \.git/.*|
+    \.venv/.*|
+    venv/.*|
+    __pycache__/.*|
+    \.pytest_cache/.*|
+    \.mypy_cache/.*|
+    \.ruff_cache/.*|
+    build/.*|
+    dist/.*|
+    examples/.*|
+    docs/.*
+    scripts/testing/.*
+  )$
+
+# Minimum pre-commit version
+minimum_pre_commit_version: '3.0.0'

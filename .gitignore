@@ -1,0 +1,161 @@
+# Environment variables
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+.env
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Testing
+.coverage
+.pytest_cache/
+.tox/
+.nox/
+htmlcov/
+.coverage.*
+coverage.xml
+
+# Documentation
+docs/_build/
+
+# AWS
+.aws/
+
+# Secrets and credentials
+*.pem
+*.key
+*.crt
+*.p12
+secrets/
+credentials/
+
+# Temporary files
+*.tmp
+*.temp
+.temp/
+.tmp/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Cache
+.cache/
+*.cache
+
+# REPL state
+repl_state/
+
+# IDE specific
+*.sublime-project
+*.sublime-workspace
+.vscode/
+.idea/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# Environments
+.venv
+venv/
+ENV/
+env/
+.env/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Ruff cache
+.ruff_cache/
+
+# uv
+.uv_cache/
+
+# Project specific ignores
+bandit-report.json
+security-report.txt
+show/
+
+# Serena MCP cache
+.serena/cache/
+
+# Keep important config templates
+!.env.example
+!docker-compose.override.yml.example
+
+# Static analysis results
+.bandit
+.safety
+.claude/hooks/notification.py
+.claude/hooks/post_tool_use.py
+.claude/hooks/pre_compact.py
+.claude/hooks/pre_tool_use.py
+.claude/hooks/session_start.py
+.claude/hooks/stop.py
+.claude/hooks/subagent_stop.py
+.claude/hooks/user_prompt_submit.py
+.claude/hooks/utils/llm/anth.py
+.claude/hooks/utils/llm/oai.py
+.claude/hooks/utils/llm/ollama.py
+.claude/hooks/utils/tts/elevenlabs_tts.py
+.claude/hooks/utils/tts/openai_tts.py
+.claude/hooks/utils/tts/pyttsx3_tts.py

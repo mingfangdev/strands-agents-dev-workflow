@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "user-prompt-submit": {
+      "command": "uv run ruff check . --fix && echo 'Code formatted with ruff'",
+      "description": "Auto-format and validate code before processing",
+      "working_directory": ".",
+      "timeout": 30,
+      "continue_on_error": true
+    },
+    "before-file-write": {
+      "command": "uv run ruff format --stdin-filename={file_path}",
+      "description": "Format file before writing",
+      "timeout": 10
+    }
+  }
+}
